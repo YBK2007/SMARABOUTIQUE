@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smara Boutique Residence - Urban Sanctuary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for Luxury Palette */
+        :root {
+            --primary-dark: #1A2820; /* Deep Forest Green */
+            --accent-gold: #C5A059; /* Elegant Gold */
+            --bg-light: #F9F8F6; /* Warm Off-White */
+            --text-dark: #2C332E;
+            --text-light: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 40, 32, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            color: var(--accent-gold);
+            font-size: 24px;
+            letter-spacing: 3px;
+            font-family: 'Playfair Display', serif;
+            text-transform: uppercase;
+        }
+
+        .cta-btn-nav {
+            padding: 10px 25px;
+            background-color: var(--accent-gold);
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            border-radius: 3px;
+            transition: background 0.3s;
+        }
+
+        .cta-btn-nav:hover {
+            background-color: #a88746;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(26, 40, 32, 0.7), rgba(26, 40, 32, 0.7)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: var(--text-light);
+            padding: 0 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            letter-spacing: 5px;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero-title {
+            font-size: 56px;
+            margin-bottom: 30px;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .hero-desc {
+            max-width: 600px;
+            font-size: 16px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+
+        .cta-btn-main {
+            padding: 15px 40px;
+            background-color: transparent;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-size: 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease-out 1.5s both;
+        }
+
+        .cta-btn-main:hover {
+            background-color: var(--accent-gold);
+            color: #fff;
+        }
+
+        /* Concept Section */
+        .section {
+            padding: 100px 10vw;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .text-content h2 {
+            font-size: 40px;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .text-content p {
+            margin-bottom: 20px;
+            color: #555;
+            font-weight: 300;
+        }
+
+        .image-content img {
+            width: 100%;
+            border-radius: 5px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* Spec Section (Dark Background) */
+        .specs-section {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .spec-item {
+            padding: 30px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            border-radius: 5px;
+        }
+
+        .spec-item h3 {
+            color: var(--accent-gold);
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        /* Location Section */
+        .location-section {
+            background-color: #fff;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111;
+            color: #888;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 14px;
+        }
+
+        footer h4 {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Keyframes */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .concept-grid { grid-template-columns: 1fr; }
+            .specs-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 36px; }
+            nav { padding: 15px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">SMARA [cite: 1]</div>
+        <a href="https://wa.me/6281957147033?text=Halo,%20saya%20tertarik%20dengan%20Smara%20Boutique%20Residence." target="_blank" class="cta-btn-nav">MINTA BROSUR</a>
+    </nav>
+
+    <section class="hero">
+        <p class="hero-subtitle">Urban Sanctuary [cite: 3]</p>
+        <h1 class="hero-title">SMARA BOUTIQUE RESIDENCE [cite: 1, 2]</h1>
+        <p class="hero-desc">Welcome to Smara Boutique Residence, where the essence of living harmoniously with nature unfolds[cite: 4]. Discover the perfect home that goes beyond shelter[cite: 66].</p>
+        <a href="https://wa.me/6281957147033?text=Halo,%20saya%20ingin%20jadwal%20visit%20ke%20Smara%20Residence." target="_blank" class="cta-btn-main">Jadwalkan Kunjungan</a>
+    </section>
+
+    <section class="section">
+        <div class="concept-grid reveal">
+            <div class="text-content">
+                <h2>Modern Living, Timeless Charm [cite: 65]</h2>
+                <p>In this post-pandemic era, prioritizing health and happiness is of great importance[cite: 5]. Our green design provides an optimal environment for families, friends, and a thriving community to coexist and flourish together[cite: 6].</p>
+                <p>With spacious rooms tailored for your unique needs, immerse yourself in everyday elegance, making each moment a celebration[cite: 68]. This thoughtfully designed home is fully equipped to nurture your family's growth, boasting functional areas that inspire creativity[cite: 67].</p>
+            </div>
+            <div class="image-content">
+                <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Smara Interior">
+            </div>
+        </div>
+    </section>
+
+    <section class="section specs-section">
+        <div class="reveal">
+            <h2>Elegance in Every Detail</h2>
+            <p style="margin-top: 15px; color: #aaa;">Designed meticulously by STUDIOKAS[cite: 76], maximizing every inch of your urban sanctuary.</p>
+        </div>
+        <div class="specs-grid reveal">
+            <div class="spec-item">
+                <h3>3</h3>
+                <p>Lantai [cite: 10, 43]</p>
+            </div>
+            <div class="spec-item">
+                <h3>158 m²</h3>
+                <p>Building Area [cite: 13]</p>
+            </div>
+            <div class="spec-item">
+                <h3>6m x 12m</h3>
+                <p>Land Area [cite: 12]</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="concept-grid reveal">
+            <div class="image-content">
+                <img src="https://images.unsplash.com/photo-1576013551627-c02f34a12368?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Clubhouse and Pool">
+            </div>
+            <div class="text-content">
+                <h2>Community Highlights [cite: 78]</h2>
+                <p>A residence where privacy is valued, while community connections are seamlessly maintained[cite: 79].</p>
+                <p>Our vibrant community offers an inviting clubhouse and refreshing pool that transforms gatherings into unforgettable experiences[cite: 80, 7]. Embrace the perfect blend of serene and modern spaces, designed to enrich your life with tranquility and vibrancy[cite: 81].</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section location-section reveal">
+        <h2>Strategic Location [cite: 82]</h2>
+        <p style="max-width: 800px; margin: 20px auto; color: #555;">Smara Residence is positioned to become Jakarta's next thriving business district[cite: 83]. With easy access in and out of the city, and close proximity to the new Fatmawati MRT Station and Jakarta Outer Ring Road freeway[cite: 84].</p>
+        <p style="max-width: 800px; margin: 0 auto 40px auto; color: #555;">Surrounded by city centers and departments, Smara Residence stands as the optimal choice for both residential and commercial endeavors[cite: 84, 85].</p>
+        
+        <a href="https://wa.me/6281957147033?text=Halo,%20bisa%20share%20lokasi%20lengkap%20dan%20pricelist%20Smara%20Residence?" target="_blank" class="cta-btn-main" style="color: var(--primary-dark); border-color: var(--primary-dark);">Dapatkan Pricelist & Lokasi</a>
+    </section>
+
+    <footer>
+        <h4>SAKATAMA DEVELOPMENT [cite: 165, 166]</h4>
+        <p>MARKETING GALLERY & SHOW UNIT [cite: 167]<br>Jl. Pinang II No.8, Pd. Labu, Cilandak Jakarta Selatan 12450 [cite: 168]</p>
+        <br>
+        <p style="font-size: 11px; opacity: 0.6; max-width: 800px; margin: 0 auto;">DISCLAIMER: Actual designs and specifications for residential units and their facilities as stated in the PPJB[cite: 71]. Developer has the right to make unilateral changes with the aim of adjusting the quality of specifications, design and quality of buildings...[cite: 73].</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 100;
+
+                reveals.forEach(reveal => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll(); // Trigger on load
+        });
+    </script>
+</body>
+</html>
